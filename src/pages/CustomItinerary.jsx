@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import PackageBookingOptions from '../components/PackageBookingOptions'
 import { bookingDate, bookingField, bookingQuote, bookingSearch, getBookingSelection } from '../packageBooking'
 import usePackages from '../usePackages'
+import '../Journey.css'
 
 const card = 'rounded-2xl bg-white p-4 shadow-[0_1px_2px_#102a4310] sm:p-5 print:shadow-none'
 const panel = 'rounded-xl bg-[#eaf2fd] p-4'
@@ -20,14 +21,14 @@ function ItineraryHero({ trip, selection }) {
   const { departure, room, travelers } = selection
   const stats = [
     ['bed', 'Stays', `${trip.accommodations.length} ${trip.accommodations.length === 1 ? 'accommodation' : 'accommodations'}`],
-    ['pin', 'Meeting point', trip.meetingPoint],
-    ['mountain', 'Activity level', trip.difficulty],
+    ['calendar', 'Journey', `${trip.days} days / ${trip.nights} nights`],
+    ['mountain', 'Experiences', `${trip.highlights.length} curated highlights`],
     ['bed', 'Room option', room?.name ?? 'Standard room'],
   ]
 
   return (
     <section aria-label="Trip overview" className="overflow-hidden rounded-2xl bg-[#eaf2fd] shadow-sm print:shadow-none">
-      <div className="relative isolate flex aspect-[2.2] min-h-48 w-full items-end overflow-hidden bg-secondary-950 text-white">
+      <div className="journey-overview relative isolate flex w-full items-end overflow-hidden bg-secondary-950 text-white">
         <img src={trip.image} alt={trip.alt} className="absolute inset-0 -z-10 size-full object-cover opacity-85" />
         <div className="absolute top-3 right-3 left-3 flex flex-wrap gap-2 sm:top-4 sm:left-4">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[.68rem] font-medium text-secondary"><Icon name="pin" className="size-3.5" />{trip.location}</span>
@@ -76,7 +77,7 @@ function Timeline({ itinerary, departure }) {
           const first = entries[0]
           const last = entries.at(-1)
           return (
-            <li key={first.day} className={`flex items-start gap-3 break-inside-avoid ${card}`}>
+            <li key={first.day} className={`summary-stage flex items-start gap-3 break-inside-avoid ${card}`}>
               <span className={`grid size-10 shrink-0 place-items-center rounded-lg text-xs font-semibold text-white ${['bg-[#00647d]', 'bg-[#00809a]', 'bg-[#4b7a86]'][index]}`}>{first.day === last.day ? first.day : `${first.day}–${last.day}`}</span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -116,13 +117,13 @@ function Accommodations({ trip }) {
       <h2 id="stays-title" className="flex items-center gap-2 text-lg font-semibold"><Icon name="bed" className="text-primary-800" />Accommodations</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {trip.accommodations.map((stay, index) => {
-          const photo = trip.gallery.find(item => item.alt.toLowerCase().includes(stay.location.toLowerCase())) ?? trip.gallery[index % trip.gallery.length] ?? { image: trip.image, alt: trip.alt }
+          const photo = stay.image ? { image: stay.image, alt: stay.alt || stay.name } : trip.gallery.find(item => item.alt.toLowerCase().includes(stay.location.toLowerCase())) ?? trip.gallery[index % trip.gallery.length] ?? { image: trip.image, alt: trip.alt }
 
           return (
             <article key={stay.name} className="overflow-hidden rounded-xl bg-white shadow-sm break-inside-avoid print:shadow-none">
-              <div className="relative">
+              <div className="summary-stay-image">
                 <img className="aspect-[1.9] w-full object-cover" src={photo.image} alt={photo.alt} loading="lazy" />
-                <span className="absolute top-2 left-2 rounded-full bg-secondary-950/85 px-2 py-1 text-[.65rem] font-semibold text-white">{stay.location}</span>
+                <span className="absolute top-2 left-2 rounded-full bg-secondary-950/85 px-2 py-1 text-[.65rem] font-semibold text-white">{stay.image ? stay.location : `Around ${stay.location}`}</span>
               </div>
               <div className="p-4"><h3 className="font-semibold">{stay.name}</h3><p className="mt-1.5 text-xs leading-relaxed">{stay.description}</p></div>
             </article>
@@ -137,7 +138,7 @@ function Inclusions({ items }) {
   if (!items.length) return null
 
   return (
-    <section className={panel} aria-labelledby="inclusions-title">
+    <section className={`summary-inclusions ${panel}`} aria-labelledby="inclusions-title">
       <h2 id="inclusions-title" className="flex items-center gap-2 text-base font-semibold"><span className="grid size-8 place-items-center rounded-xl bg-white text-primary-800"><Icon name="shield" /></span>Wanderly White-Glove Inclusions</h2>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(item => <li key={item} className="flex items-start gap-2 rounded-lg bg-white p-3 text-xs leading-relaxed"><Icon name="check" className="size-3.5 text-primary-800" />{item}</li>)}
@@ -152,7 +153,7 @@ function FinancialSummary({ trip, selection, price }) {
   const { base, roomTotal, total, deposit } = bookingQuote(trip, selection)
 
   return (
-    <aside className="grid min-w-0 gap-3" aria-label="Itinerary pricing">
+    <aside className="summary-finances grid min-w-0 gap-3" aria-label="Itinerary pricing">
       <section className={card}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">Financial Summary</h2>
@@ -161,6 +162,7 @@ function FinancialSummary({ trip, selection, price }) {
         <dl className="mt-4 grid gap-3 text-xs">
           <div className="flex justify-between gap-3"><dt className="font-medium text-secondary">Base journey<span className="mt-1 block font-normal text-secondary-600">{trip.days} days / {trip.nights} nights</span></dt><dd className="font-semibold text-secondary">{price(base)}</dd></div>
           <div className="flex justify-between gap-3"><dt className="font-medium text-secondary">Accommodation<span className="mt-1 block font-normal text-secondary-600">{room?.name ?? 'Standard room'}</span></dt><dd className="font-semibold text-secondary">{roomTotal ? price(roomTotal) : 'Included'}</dd></div>
+          {trip.perks.map(([, name]) => <div className="flex justify-between gap-3" key={name}><dt>{name}</dt><dd className="text-primary-800">Included</dd></div>)}
         </dl>
         <div className={`mt-4 ${panel}`} aria-live="polite">
           <p className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><strong className="text-xs text-secondary">Total estimated price</strong><strong className="text-xl tracking-tight text-primary-800">{price(total)}</strong></p>
@@ -171,9 +173,9 @@ function FinancialSummary({ trip, selection, price }) {
             <Icon name="calendar" className="text-primary-800" />
             <div><h3 className="font-semibold">Flexible Deposit Option</h3><p className="mt-1 leading-relaxed">Sample deposit of {price(deposit)} ({bookingPolicy.depositPercent}%). The balance is due {bookingPolicy.balanceDueDaysBeforeDeparture} days before departure.</p></div>
           </section>}
-          <Link className={`mt-3 print:hidden ${primary}`} to={`/checkout/${trip.id}?${bookingSearch(selection, { from: 'itinerary' })}`}>Proceed to Booking <Icon name="arrow" /></Link>
+          <Link className={`mt-3 print:hidden ${primary}`} to={`/checkout/${trip.id}?${bookingSearch(selection, { from: 'itinerary' })}`}>Proceed to Final Booking <Icon name="arrow" /></Link>
         </> : <p className="mt-3 text-xs" role="status">Choose an available departure to proceed.</p>}
-        <span role="link" aria-disabled="true" className="mt-2 flex min-h-9 cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-[#e0edfc] px-3 py-2 text-center text-xs font-semibold text-secondary-600 print:hidden"><Icon name="sliders" />Back to Trip Builder</span>
+        <Link to="/build-your-trip" className="mt-2 flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#e0edfc] px-3 py-2 text-center text-xs font-semibold text-secondary-600 hover:bg-[#cfdef0] print:hidden"><Icon name="sliders" />Modify Configuration / Back to Trip Builder</Link>
         {bookingPolicy.freeCancellationDaysBeforeDeparture > 0 && <p className="mt-3 flex items-start gap-2 border-t border-[#e0edfc] pt-3 text-xs"><Icon name="calendar" className="text-primary-800" />Sample cancellation window: up to {bookingPolicy.freeCancellationDaysBeforeDeparture} days before departure.</p>}
       </section>
       <section className={`flex items-start gap-3 print:hidden ${card}`}>
@@ -185,7 +187,7 @@ function FinancialSummary({ trip, selection, price }) {
 }
 
 function ItineraryContent({ trip, packages, params, setParams }) {
-  const [editing, setEditing] = useState(!params.has('trip'))
+  const [editing, setEditing] = useState(false)
   const [shareResult, setShareResult] = useState(null)
   const selection = getBookingSelection(trip, params)
   const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: trip.currency })
@@ -204,13 +206,13 @@ function ItineraryContent({ trip, packages, params, setParams }) {
 
   return (
     <>
-      <header className="mb-5 grid items-end gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <header className="mb-5 grid items-end gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div>
           <p className={eyebrow}>{trip.location}</p>
           <h1 className="mt-1 max-w-xl text-3xl leading-tight font-bold tracking-tight sm:text-4xl">Your Custom {trip.name} Itinerary</h1>
-          <p className="mt-2 max-w-2xl leading-relaxed">{trip.overview}</p>
+          <p className="mt-2 max-w-2xl leading-relaxed">Review your personalized travel schedule, selected stays, and estimated pricing before finalizing your booking.</p>
         </div>
-        <div className="flex flex-wrap gap-2 print:hidden">
+        <div className="summary-toolbar print:hidden">
           <button className={secondary} type="button" aria-expanded={editing} aria-controls="itinerary-options" onClick={() => setEditing(current => !current)}><Icon name="sliders" />{editing ? 'Hide Itinerary Options' : 'Edit Itinerary Options'}</button>
           <button className={secondary} type="button" onClick={share}><Icon name="users" />Share Itinerary</button>
           <button className={secondary} type="button" onClick={() => window.print()}><Icon name="bookmark" />Print / Save PDF</button>
@@ -218,7 +220,7 @@ function ItineraryContent({ trip, packages, params, setParams }) {
       </header>
       {shareResult?.copied && <p role="status" className="mb-4 text-primary-800 print:hidden">Itinerary link copied.</p>}
       {shareResult?.url && <label className="mb-4 block text-xs font-semibold text-primary-800 print:hidden">Copy this itinerary link<input value={shareResult.url} readOnly onFocus={event => event.currentTarget.select()} className={bookingField} /></label>}
-      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(255px,.48fr)] lg:gap-6 print:block">
+      <div className="journey-columns print:block">
         <div className="grid min-w-0 gap-5">
           <section hidden={!editing} id="itinerary-options" className={`space-y-4 print:hidden ${card}`}>
             <h2 className="text-lg font-semibold">Itinerary Options</h2>
@@ -246,16 +248,15 @@ export default function CustomItinerary() {
   const packages = catalog?.data ?? []
   const requested = params.get('trip')
   const trip = requested ? packages.find(item => item.id === requested) : packages[0]
-  const detailsLink = trip ? `/packages/${trip.id}?${bookingSearch(getBookingSelection(trip, params))}` : '/packages'
 
   return (
     <>
       <div className="print:hidden"><Header /></div>
-      <main className="bg-[#f4f7fc] text-sm text-secondary-700 print:bg-white">
-        <div className="mx-auto max-w-7xl px-5 pt-6 pb-10 sm:px-8">
+      <main className="journey-page summary-page text-sm text-secondary-700 print:bg-white">
+        <div className="journey-container">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs print:hidden">
             <Link to="/" className="hover:underline">Home</Link><span aria-hidden="true">›</span>
-            <Link to={detailsLink} className="hover:underline">{trip?.name ?? 'Travel Packages'}</Link><span aria-hidden="true">›</span>
+            <Link to="/build-your-trip" className="hover:underline">Build Your Trip</Link><span aria-hidden="true">›</span>
             <span aria-current="page" className="text-primary-800">Custom Itinerary Summary</span>
           </nav>
           {!catalog && <p role="status">Loading itinerary…</p>}

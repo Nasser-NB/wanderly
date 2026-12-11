@@ -84,11 +84,7 @@ export default function Footer() {
               <ul className="mt-5 space-y-3">
                 {links.map(([label, path]) => (
                   <li key={path}>
-                    {['/destinations', '/packages'].includes(path) ? (
-                      <Link to={path} className="text-sm hover:text-primary-700 hover:underline">{label}</Link>
-                    ) : (
-                      <span role="link" aria-disabled="true" className="cursor-not-allowed text-sm text-secondary-600">{label}</span>
-                    )}
+                    <Link to={path} className="text-sm hover:text-primary-700 hover:underline">{label}</Link>
                   </li>
                 ))}
               </ul>

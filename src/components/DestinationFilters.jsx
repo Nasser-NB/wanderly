@@ -6,7 +6,7 @@ const money = value => '$' + value.toLocaleString('en-US')
 function FilterChoices({ label, options, value, onChange, compact = false }) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-2 font-label text-[10px] uppercase tracking-wide text-secondary">{label}</legend>
+      <legend className={compact ? 'sr-only' : 'mb-2 font-label text-[10px] uppercase tracking-wide text-secondary'}>{label}</legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map(option => (
           <button

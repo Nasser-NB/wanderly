@@ -41,7 +41,7 @@ export default function Header() {
           className="flex min-w-0 flex-[1_1_28rem] flex-wrap items-center justify-between gap-x-4 gap-y-3 [&>a]:shrink-0"
         >
           {navigation.map(([label, path]) =>
-            ['/', '/destinations', '/packages'].includes(path) ? (
+            (
               <Link
                 key={path}
                 to={path}
@@ -50,10 +50,6 @@ export default function Header() {
               >
                 {label}
               </Link>
-            ) : (
-              <span key={path} role="link" aria-disabled="true" className="shrink-0 cursor-not-allowed font-label text-xs leading-4 text-secondary-500">
-                {label}
-              </span>
             ),
           )}
           <Link
@@ -73,11 +69,10 @@ export default function Header() {
               <path d="m16 16 5 5" />
             </svg>
           </Link>
-          <span
-            role="link"
-            aria-disabled="true"
+          <Link
+            to="/favorites"
             aria-label="Saved trips"
-            className="relative flex size-7 items-center justify-center text-secondary cursor-not-allowed opacity-65"
+            className="relative flex size-7 items-center justify-center text-secondary hover:text-primary-700"
           >
             <svg
               width="18"
@@ -92,18 +87,17 @@ export default function Header() {
               <use href="/icons.svg#bookmark" />
             </svg>
             <span aria-hidden="true" className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-primary-700 ring-2 ring-white" />
-          </span>
+          </Link>
           <Link
             to="/packages"
             className="whitespace-nowrap rounded-lg bg-[#006b83] px-5 py-2 text-center font-label text-xs font-semibold text-white hover:bg-primary-800"
           >
             Book Now
           </Link>
-          <span
-            role="link"
-            aria-disabled="true"
+          <Link
+            to="/account"
             aria-label="Your account"
-            className="flex size-7 items-center justify-center rounded-full bg-[#006b83] text-white cursor-not-allowed opacity-65"
+            className="flex size-7 items-center justify-center rounded-full bg-[#006b83] text-white hover:bg-primary-800"
           >
             <svg
               viewBox="0 0 24 24"
@@ -116,7 +110,7 @@ export default function Header() {
               <circle cx="12" cy="8" r="3" />
               <path d="M5 20v-2a7 7 0 0 1 14 0v2H5Z" />
             </svg>
-          </span>
+          </Link>
         </nav>
       </div>
     </header>

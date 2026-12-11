@@ -92,8 +92,8 @@ export default function Packages() {
         <div className="exp-container">
           <nav className="exp-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">›</span><span aria-current="page">Travel Packages</span></nav>
           <section className="exp-intro" aria-labelledby="exp-title">
-            <div><h1 id="exp-title">Curated Travel Packages &amp; Expeditions</h1></div>
-            <p>Handcrafted, all-inclusive journeys balancing iconic landmarks with hidden gems.</p>
+            <div><span className="exp-catalog-badge">✧ Seasonal Expedition Catalog</span><h1 id="exp-title"><span className="block">Curated Travel Packages &amp;</span>Expeditions</h1></div>
+            <p>Handcrafted, all-inclusive journeys balancing iconic landmarks with hidden gems. Fully managed from touch-down to departure.</p>
           </section>
           {destination && <div className="mb-4 flex flex-wrap items-center gap-2 text-sm"><span>Destination{scopedPackages[0] ? `: ${scopedPackages[0].location}` : ' filter'}</span><button className="text-primary-800 underline" type="button" onClick={() => update({ destination: '', page: '' })}>Clear destination</button></div>}
           {!!scopedPackages.length && <PackageFilters filters={filters} onChange={(key, value) => update({ [key]: value, page: '' })} onReset={reset} styles={[...new Set(scopedPackages.map(trip => trip.style))]} />}

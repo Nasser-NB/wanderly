@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import DestinationCard from '../components/DestinationCard'
 import { getDestinations } from '../api'
-import usePackages from '../usePackages'
 import DestinationFilters from '../components/DestinationFilters'
 import CustomTravelSection from '../components/CustomTravelSection'
 import { defaultFilters, filterDestinations, catalogScore } from '../destinationFilters'
@@ -12,13 +11,19 @@ import { defaultFilters, filterDestinations, catalogScore } from '../destination
 const pageSize = 8
 
 export default function Destinations() {
-  const packageCatalog = usePackages()
-  const destinationsWithPackages = new Set(packageCatalog?.data?.flatMap(trip => trip.destinationIds ?? []).map(String))
   const [searchParams, setSearchParams] = useSearchParams()
   const [destinations, setDestinations] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [filters, setFilters] = useState(defaultFilters)
+  const [favorites, setFavorites] = useState(() => {
+    try { const value = JSON.parse(localStorage.getItem('wanderly:favorites') || '[]'); return Array.isArray(value) ? value.map(String) : [] } catch { return [] }
+  })
+  function toggleFavorite(id) {
+    const next = favorites.includes(id) ? favorites.filter(value => value !== id) : [...favorites, id]
+    setFavorites(next)
+    try { localStorage.setItem('wanderly:favorites', JSON.stringify(next)) } catch { /* Keep this session's selection when storage is unavailable. */ }
+  }
   const query = searchParams.get('q') || ''
   function setQuery(value) {
     setPage(1)
@@ -92,7 +97,7 @@ export default function Destinations() {
           <DestinationFilters query={query} filters={filters} maxBudget={maxBudget} onQueryChange={setQuery} onFilterChange={changeFilter} />
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <p role="status" className="text-sm">
-              {!loading && !error && <>Showing {visible.length} of {filtered.length} destinations</>}
+              {!loading && !error && <><span aria-hidden="true" className="mr-2 inline-block size-1.5 rounded-full bg-[#006b83]" />Showing {visible.length} of {filtered.length} destinations</>}
             </p>
             <button type="button" onClick={resetFilters} className="text-xs text-primary-800 hover:underline">↻ Reset filters</button>
           </div>
@@ -123,7 +128,8 @@ export default function Destinations() {
                     <DestinationCard
                       key={destination.id}
                       destination={destination}
-                      hasPackages={destinationsWithPackages.has(String(destination.id))}
+                      saved={favorites.includes(String(destination.id))}
+                      onSave={() => toggleFavorite(String(destination.id))}
                     />
                   ))}
                 </div>
@@ -134,9 +140,10 @@ export default function Destinations() {
                   className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-5"
                 >
                   <p className="text-sm">
-                    Page {currentPage} of {pageCount}
+                    Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filtered.length)} of {filtered.length} curated destinations
                   </p>
                   <div className="flex flex-wrap gap-2">
+                    <button type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="size-10 rounded-lg bg-[#eaf3ff] text-secondary disabled:opacity-40">‹</button>
                     {Array.from(
                       { length: pageCount },
                       (_, index) => index + 1,
@@ -155,6 +162,7 @@ export default function Destinations() {
                   </div>
                 </nav>
               )}
+                    <button type="button" aria-label="Next page" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} className="size-10 rounded-lg bg-[#eaf3ff] text-secondary disabled:opacity-40">›</button>
             </>
           )}
           <CustomTravelSection />

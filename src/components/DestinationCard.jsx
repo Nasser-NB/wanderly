@@ -84,19 +84,20 @@ const dollars = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 })
 
-export default function DestinationCard({ destination, hasPackages }) {
+export default function DestinationCard({ destination, saved = false, onSave }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-secondary-100/60 bg-white">
       <div className="relative bg-tertiary-100">
         <DestinationPhoto
           destination={destination}
           loading="lazy"
-          className="h-48 w-full object-cover"
+          className="aspect-[1.34] w-full object-cover"
         />
         <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-1 text-xs text-secondary">
           {destination.continent}
         </span>
-        <div className="flex justify-between gap-2 bg-secondary px-3 py-2 text-xs text-white">
+        {onSave && <button type="button" onClick={onSave} aria-label={`${saved ? 'Unsave' : 'Save'} ${destination.name}`} aria-pressed={saved} className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded-full bg-white/95 text-secondary hover:bg-tertiary-100"><svg viewBox="0 0 24 24" width="18" height="18" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><use href="/icons.svg#heart" /></svg></button>}
+        <div className="absolute inset-x-0 bottom-0 flex justify-between gap-2 bg-linear-to-t from-secondary/95 to-secondary/30 px-3 pb-3 pt-6 text-xs text-white">
           <span>{destination.season}</span>
           <span>
             <span className="text-amber-300" aria-label="Rating">
@@ -111,7 +112,7 @@ export default function DestinationCard({ destination, hasPackages }) {
           {destination.country} · {destination.style}
         </p>
         <h2 className="mt-2 text-lg font-semibold">{destination.name}</h2>
-        <p className="mt-2 text-sm leading-6">{destination.description}</p>
+        <p className="mt-2 line-clamp-2 text-sm leading-6">{destination.description}</p>
         <div className="mt-auto flex items-end justify-between gap-2 pt-6">
           <div>
             <p className="text-xs">Starting at</p>
@@ -122,13 +123,13 @@ export default function DestinationCard({ destination, hasPackages }) {
               <span className="text-xs">/ {destination.durationDays} days</span>
             </p>
           </div>
-          {hasPackages && <Link
-            to={`/packages?destination=${encodeURIComponent(destination.id)}`}
-            aria-label={`View packages for ${destination.name}`}
+          <Link
+            to={`/destinations/${encodeURIComponent(destination.id)}`}
+            aria-label={`View details for ${destination.name}`}
             className="rounded-lg bg-primary-700 px-3 py-2 text-sm font-semibold text-white hover:bg-primary-800"
           >
-            View packages
-          </Link>}
+            View Details
+          </Link>
         </div>
       </div>
     </article>

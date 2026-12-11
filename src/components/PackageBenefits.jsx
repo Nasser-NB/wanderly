@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 const benefits = [
   ['food', 'All-Inclusive Clarity', 'See your stay, transport, and included experiences together, with a clear starting price for every journey.'],
   ['headset', 'Dedicated Concierge', 'Plan with a personal point of contact for your itinerary, special requests, and travel arrangements.'],
@@ -19,7 +21,7 @@ export default function PackageBenefits() {
         <h2 id="exp-custom-title">Looking for an itinerary not listed here?</h2>
         <p>Choose a package and tailor your departure, group size, and accommodation.<br />For a trip beyond the catalog, contact the concierge.</p>
         <div className="exp-custom-actions">
-          <span role="link" aria-disabled="true" className="exp-button cursor-not-allowed opacity-65"><svg aria-hidden="true"><use href="/icons.svg#sliders" /></svg>Build Custom Trip</span>
+          <Link to="/build-your-trip" className="exp-button"><svg aria-hidden="true"><use href="/icons.svg#sliders" /></svg>Build Custom Trip</Link>
           <a className="exp-button exp-button-muted" href="mailto:support@wanderlytravel.com?subject=Concierge%20consultation"><svg aria-hidden="true"><use href="/icons.svg#calendar" /></svg>Book Concierge Consultation</a>
         </div>
       </section>

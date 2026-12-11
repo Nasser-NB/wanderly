@@ -43,7 +43,7 @@ function Gallery({ photos }) {
             <button className={button} type="button" onClick={() => dialog.current.close()}>Close</button>
           </div>
         </div>
-        <a className="mt-3 inline-block text-xs text-primary-800 underline" href={photos.some(({ image }) => image === '/images/capri-faraglioni.jpg') ? '/images/amalfi-credits.txt' : '/images/credits.json'}>Photo credits</a>
+        <div className="mt-3 flex flex-wrap gap-4 text-xs text-primary-800 underline"><a href="/images/credits.json">Catalog photo credits</a><a href="/images/packages/credits.json">Additional photo credits</a><a href="/images/amalfi-credits.txt">Amalfi photo credits</a></div>
       </dialog>
     </>
   )
@@ -91,18 +91,26 @@ function DetailContent({ trip }) {
   }
   return (
     <>
-      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap gap-2 text-xs">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-xs">
         <Link to="/" className="hover:underline">Home</Link><span aria-hidden="true">›</span>
         <Link to={state?.catalogPath ?? "/packages"} className="hover:underline">Travel Packages</Link><span aria-hidden="true">›</span>
         <span aria-current="page">{trip.name}</span>
       </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-4 text-xs text-secondary-600">
+          <button type="button" onClick={share} className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-md px-1 transition-colors hover:text-primary-700">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" /></svg>
+            Share Expedition
+          </button>
+          <button type="button" onClick={() => toggleSaved(trip.id)} aria-pressed={isSaved} className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-md px-1 transition-colors hover:text-primary-700 ${isSaved ? 'text-primary-700' : ''}`}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill={isSaved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><use href="/icons.svg#heart" /></svg>
+            {isSaved ? 'Saved' : 'Save Package'}
+          </button>
+        </div>
+      </div>
       <div className="mb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className={badge}>{trip.location}</span>
-          <div className="flex gap-3 text-xs font-semibold text-primary-800">
-            <button type="button" onClick={share} className="hover:underline">Share package</button>
-            <button type="button" onClick={() => toggleSaved(trip.id)} aria-pressed={isSaved} className="hover:underline">{isSaved ? 'Saved to favorites' : 'Save package'}</button>
-          </div>
         </div>
         {notice && <p role="status" className="mt-2 break-all text-xs text-primary-800">{notice}</p>}
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{trip.name}</h1>

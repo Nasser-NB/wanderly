@@ -12,11 +12,11 @@ export default function BeginStorySection() {
           masterpiece.
         </p>
         <div className="cta-actions">
-          <span role="link" aria-disabled="true"
-            className="home-button cursor-not-allowed opacity-65"
+          <Link to="/build-your-trip"
+            className="home-button"
           >
             Build Your Trip
-          </span>
+          </Link>
           <Link
             to="/packages"
             className="home-button secondary"

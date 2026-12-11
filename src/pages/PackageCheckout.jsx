@@ -4,6 +4,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { availableUpgrades, bookingDate, bookingQuote, bookingSearch, getBookingSelection } from '../packageBooking'
 import usePackages from '../usePackages'
+import '../Journey.css'
 
 const card = 'rounded-2xl bg-white p-5 shadow-[0_1px_2px_#102a4310] sm:p-6'
 const panel = 'rounded-xl bg-[#f1f6fd] p-4'
@@ -188,7 +189,8 @@ function CheckoutContent({ trip, params }) {
   if (!selection.travelers) return <section className={card}><h1 className="text-2xl font-bold">No available spaces for this departure</h1><Link className={`mt-4 ${secondary}`} to={back}>{backLabel}</Link></section>
 
   function toggleUpgrade(id) {
-    setSelected(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id])
+    const next = selected.includes(id) ? selected.filter(item => item !== id) : [...selected, id]
+    setSelected(next)
   }
 
   return (
@@ -200,7 +202,7 @@ function CheckoutContent({ trip, params }) {
         <span aria-current="page" className="text-primary-800">Booking Checkout</span>
       </nav>
       <Progress />
-      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(275px,.68fr)] lg:gap-8">
+      <div className="journey-columns checkout-columns">
         <form className="grid gap-5" onSubmit={event => event.preventDefault()} aria-labelledby="traveler-details-title">
           <div>
             <p className={label}>Guest verification</p>
@@ -211,7 +213,7 @@ function CheckoutContent({ trip, params }) {
           <Enhancements upgrades={upgrades} selected={selected} onToggle={toggleUpgrade} price={price} />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link to={back} className={secondary}>{backLabel}</Link>
-            <button type="button" disabled className="inline-flex min-h-10 cursor-not-allowed items-center gap-2 rounded-lg bg-[#b9d3e3] px-4 py-2.5 font-semibold text-[#28556d]">Continue to Payment & Confirmation <Icon name="arrow" /></button>
+            <button type="button" disabled className="inline-flex min-h-10 cursor-default items-center gap-2 rounded-lg bg-[#b9d3e3] px-4 py-2.5 font-semibold text-[#28556d]">Continue to Payment & Confirmation <Icon name="arrow" /></button>
           </div>
         </form>
         <BookingSummary trip={trip} selection={selection} quote={quote} price={price} />
@@ -227,8 +229,8 @@ export default function PackageCheckout() {
   return (
     <>
       <Header />
-      <main className="bg-[#f4f7fc] text-sm text-secondary-700">
-        <div className="mx-auto max-w-7xl px-5 pt-6 pb-10 sm:px-8">
+      <main className="journey-page checkout-page text-sm text-secondary-700">
+        <div className="journey-container">
           {!result && <p role="status">Loading checkout…</p>}
           {result?.error && <section className={card}><p role="alert">{result.error}</p><Link className={`mt-4 ${secondary}`} to="/packages">Browse travel packages</Link></section>}
           {result?.data && <CheckoutContent key={id + params.toString()} trip={result.data} params={params} />}

@@ -1,3 +1,5 @@
+import { getPackageGallery } from './packagePhotos.js'
+
 const packagesUrl = 'https://6b1a5f539db001fe3a89621b.mockapi.io/packages'
 
 async function readPackages(path, signal) {
@@ -15,6 +17,7 @@ function normalizePackage(record) {
 
   return {
     ...record,
+    gallery: getPackageGallery(record),
     id: String(record.id),
     highlights: record.highlights.map(highlight => typeof highlight === 'string' ? { title: highlight } : highlight),
     days: Number(record.days),

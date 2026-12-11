@@ -227,11 +227,8 @@ export default function FeaturedDestinations() {
                           <strong>{formatPrice(destination.price)}</strong>
                           <span className="price-unit"> / person</span>
                         </div>
-                        <a
-                          href="#"
-                          onClick={(event) => event.preventDefault()}
-                          aria-disabled="true"
-                          title="Page not connected yet"
+                        <Link
+                          to={`/destinations/${encodeURIComponent(destination.id)}`}
                           className="home-button small"
                           aria-label={`Explore ${destination.name}`}
                         >
@@ -248,7 +245,7 @@ export default function FeaturedDestinations() {
                           >
                             <use href="/icons.svg#arrow" />
                           </svg>
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </article>

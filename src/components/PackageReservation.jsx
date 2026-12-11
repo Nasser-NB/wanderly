@@ -38,9 +38,8 @@ export default function PackageReservation({ trip, isSaved, onSave }) {
           </div>
           <Link className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#00627a] px-4 py-2 text-center font-semibold text-white hover:bg-primary-800" to={`/checkout/${trip.id}?${bookingSearch(selection)}`}>Proceed to booking <ReservationIcon name="arrow" /></Link>
         </>}
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="mt-2 grid gap-2">
           <button type="button" className={utility} onClick={onSave} aria-pressed={isSaved}><ReservationIcon name={isSaved ? 'check' : 'bookmark'} />{isSaved ? 'Itinerary saved' : 'Save itinerary'}</button>
-          <Link className={utility} to={`/itinerary-summary?${bookingSearch(selection, { trip: trip.id })}`}><ReservationIcon name="sliders" />Customize this package</Link>
         </div>
         <ul className="mt-3 grid gap-1.5 border-t border-[#e5edf8] pt-3 text-[.7rem] leading-relaxed text-secondary-700">
           {trip.bookingPolicy.freeCancellationDaysBeforeDeparture > 0 && <li className="flex gap-2"><ReservationIcon name="calendar" />Sample cancellation window: up to {trip.bookingPolicy.freeCancellationDaysBeforeDeparture} days before departure.</li>}
