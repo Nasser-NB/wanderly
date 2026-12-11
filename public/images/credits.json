@@ -1,0 +1,141 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "photos": [
+    {
+      "file": "amalfi.jpg",
+      "photographer": "Rishabh Lakra",
+      "source": "https://www.pexels.com/photo/scenic-view-of-positano-s-iconic-coastline-29172647/"
+    },
+    {
+      "file": "kyoto.jpg",
+      "source": "https://www.pexels.com/photo/majestic-bamboo-forest-in-arashiyama-33116225/"
+    },
+    {
+      "file": "banff.jpg",
+      "photographer": "James Wheeler",
+      "source": "https://www.pexels.com/photo/lake-and-mountain-417074/"
+    },
+    {
+      "file": "santorini.jpg",
+      "photographer": "Maria Marselle",
+      "source": "https://www.pexels.com/photo/the-blue-domed-church-in-santorini-11646207/"
+    },
+    {
+      "file": "swiss-rail.jpg",
+      "source": "https://www.pexels.com/photo/majestic-swiss-viaduct-with-red-train-crossing-33910449/"
+    },
+    {
+      "file": "kyoto-temple.jpg",
+      "photographer": "Balazs Simon",
+      "source": "https://www.pexels.com/photo/kiyomizu-dera-temple-in-kyoto-japan-16226404/"
+    },
+    {
+      "file": "patagonia.jpg",
+      "source": "https://www.pexels.com/photo/landscape-with-mountain-range-and-glacier-4468721/"
+    },
+    {
+      "file": "zermatt.jpg",
+      "source": "https://www.pexels.com/photo/stunning-view-of-matterhorn-in-zermatt-switzerland-33192732/"
+    },
+    {
+      "file": "iceland.jpg",
+      "source": "https://www.pexels.com/photo/landscape-with-black-beach-and-cliffs-9897267/"
+    },
+    {
+      "file": "serengeti.jpg",
+      "source": "https://www.pexels.com/photo/african-safari-with-off-road-vehicles-in-serengeti-35327176/"
+    },
+    {
+      "file": "torres-del-paine.jpg",
+      "source": "https://www.pexels.com/photo/stunning-landscape-of-torres-del-paine-chile-36164471/"
+    },
+    {
+      "file": "bali.jpg",
+      "source": "https://www.pexels.com/photo/stunning-aerial-view-of-bali-s-rice-terraces-36856727/"
+    },
+    {
+      "file": "marrakech.jpg",
+      "source": "https://www.pexels.com/photo/exploring-the-vibrant-souks-of-marrakech-36209446/"
+    },
+    {
+      "file": "milford-sound.jpg",
+      "source": "https://www.pexels.com/photo/landscape-photograph-of-lake-and-mountains-870711/"
+    },
+    {
+      "file": "maldives.jpg",
+      "source": "https://www.pexels.com/photo/aerial-shot-of-island-surrounded-by-blue-sea-9080915/"
+    },
+    {
+      "file": "sacred-valley.jpg",
+      "source": "https://www.pexels.com/photo/town-in-a-mountain-valley-17848290/"
+    },
+    {
+      "file": "provence.jpg",
+      "source": "https://www.pexels.com/photo/lavender-fields-in-provence-france-29837805/"
+    },
+    {
+      "file": "petra.jpg",
+      "source": "https://www.pexels.com/photo/photo-of-petra-jordan-17472769/"
+    },
+    {
+      "file": "cappadocia.jpg",
+      "source": "https://www.pexels.com/photo/hot-air-balloons-over-cappadocia-turkey-15547799/"
+    },
+    {
+      "file": "barcelona.jpg",
+      "source": "https://www.pexels.com/photo/panoramic-view-of-barcelona-city-skyline-40470660/"
+    },
+    {
+      "file": "lisbon.jpg",
+      "source": "https://www.pexels.com/photo/lisbon-27832060/"
+    },
+    {
+      "file": "bergen.jpg",
+      "source": "https://www.pexels.com/photo/dramatic-norwegian-fjord-landscape-28583369/"
+    },
+    {
+      "file": "dubrovnik.jpg",
+      "source": "https://www.pexels.com/photo/aerial-view-of-dubrovnik-s-historic-old-town-30238163/"
+    },
+    {
+      "file": "chiang-mai.jpg",
+      "source": "https://www.pexels.com/photo/wat-chiang-man-thai-buddhist-temple-16986823/"
+    },
+    {
+      "file": "ha-long-bay.jpg",
+      "source": "https://www.pexels.com/photo/breathtaking-view-of-ha-long-bay-in-vietnam-36551013/"
+    },
+    {
+      "file": "cape-town.jpg",
+      "source": "https://www.pexels.com/photo/dramatic-cliffs-and-ocean-view-in-cape-town-36026506/"
+    },
+    {
+      "file": "giza.jpg",
+      "source": "https://www.pexels.com/photo/majestic-giza-pyramids-in-the-egyptian-desert-40688270/"
+    },
+    {
+      "file": "seychelles.jpg",
+      "source": "https://www.pexels.com/photo/tropical-paradise-on-seychelles-beach-30358258/"
+    },
+    {
+      "file": "arenal.jpg",
+      "source": "https://www.pexels.com/photo/landscape-with-a-volcano-14510492/"
+    },
+    {
+      "file": "oaxaca.jpg",
+      "source": "https://www.pexels.com/photo/old-building-on-a-corner-lot-12138991/"
+    },
+    {
+      "file": "buenos-aires.jpg",
+      "source": "https://www.pexels.com/photo/modern-skyline-of-buenos-aires-alongside-the-river-36997580/"
+    },
+    {
+      "file": "great-barrier-reef.jpg",
+      "source": "https://www.pexels.com/photo/aerial-view-of-great-barrier-reef-in-australia-35111823/"
+    },
+    {
+      "file": "bora-bora.jpg",
+      "source": "https://www.pexels.com/photo/scenic-aerial-view-of-bora-bora-lagoon-30422271/"
+    }
+  ]
+}
