@@ -12,6 +12,7 @@ const navigation = [
 
 export default function Header() {
   const { pathname } = useLocation()
+  const activePath = pathname.startsWith('/packages/') || pathname.startsWith('/checkout/') ? '/packages' : pathname
 
   return (
     <header className="border-b border-secondary-100/50 bg-white">
@@ -44,28 +45,15 @@ export default function Header() {
               <Link
                 key={path}
                 to={path}
-                aria-current={pathname === path ? 'page' : undefined}
-                className={`font-label text-xs leading-4 transition-colors hover:text-primary-700 ${pathname === path ? 'font-semibold text-primary-700' : 'text-secondary'}`}
+                aria-current={activePath === path ? 'page' : undefined}
+                className={`font-label text-xs leading-4 transition-colors hover:text-primary-700 ${activePath === path ? 'font-semibold text-primary-700' : 'text-secondary'}`}
               >
                 {label}
               </Link>
             ) : (
-              <Link
-                key={path}
-                to={path}
-                onClick={(event) => event.preventDefault()}
-                aria-disabled="true"
-                title="Page not connected yet"
-                className="font-label text-xs leading-4 text-secondary"
-              >
-                {label === 'Travel Packages' ? (
-                  <>Travel<br />Packages</>
-                ) : label === 'Build Your Trip' ? (
-                  <>Build Your<br />Trip</>
-                ) : label === 'About Us' ? (
-                  <>About<br />Us</>
-                ) : label}
-              </Link>
+              <span key={path} role="link" aria-disabled="true" className="shrink-0 cursor-not-allowed font-label text-xs leading-4 text-secondary-500">
+                {label}
+              </span>
             ),
           )}
           <Link
@@ -85,13 +73,11 @@ export default function Header() {
               <path d="m16 16 5 5" />
             </svg>
           </Link>
-          <Link
-            to="/favorites"
-            onClick={(event) => event.preventDefault()}
+          <span
+            role="link"
             aria-disabled="true"
-            title="Page not connected yet"
             aria-label="Saved trips"
-            className="relative flex size-7 items-center justify-center text-secondary hover:text-primary-700"
+            className="relative flex size-7 items-center justify-center text-secondary cursor-not-allowed opacity-65"
           >
             <svg
               width="18"
@@ -106,20 +92,18 @@ export default function Header() {
               <use href="/icons.svg#bookmark" />
             </svg>
             <span aria-hidden="true" className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-primary-700 ring-2 ring-white" />
-          </Link>
+          </span>
           <Link
             to="/packages"
             className="whitespace-nowrap rounded-lg bg-[#006b83] px-5 py-2 text-center font-label text-xs font-semibold text-white hover:bg-primary-800"
           >
             Book Now
           </Link>
-          <Link
-            to="#"
-            onClick={(event) => event.preventDefault()}
+          <span
+            role="link"
             aria-disabled="true"
-            title="Page not connected yet"
             aria-label="Your account"
-            className="flex size-7 items-center justify-center rounded-full bg-[#006b83] text-white hover:bg-primary-800"
+            className="flex size-7 items-center justify-center rounded-full bg-[#006b83] text-white cursor-not-allowed opacity-65"
           >
             <svg
               viewBox="0 0 24 24"
@@ -132,7 +116,7 @@ export default function Header() {
               <circle cx="12" cy="8" r="3" />
               <path d="M5 20v-2a7 7 0 0 1 14 0v2H5Z" />
             </svg>
-          </Link>
+          </span>
         </nav>
       </div>
     </header>

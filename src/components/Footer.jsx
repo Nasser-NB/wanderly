@@ -84,21 +84,11 @@ export default function Footer() {
               <ul className="mt-5 space-y-3">
                 {links.map(([label, path]) => (
                   <li key={path}>
-                    <Link
-                      to={path}
-                      onClick={(event) => {
-                        if (!['/destinations', '/packages'].includes(path)) event.preventDefault()
-                      }}
-                      aria-disabled={!['/destinations', '/packages'].includes(path) || undefined}
-                      title={
-                        !['/destinations', '/packages'].includes(path)
-                          ? 'Page not connected yet'
-                          : undefined
-                      }
-                      className="text-sm hover:text-primary-700 hover:underline"
-                    >
-                      {label}
-                    </Link>
+                    {['/destinations', '/packages'].includes(path) ? (
+                      <Link to={path} className="text-sm hover:text-primary-700 hover:underline">{label}</Link>
+                    ) : (
+                      <span role="link" aria-disabled="true" className="cursor-not-allowed text-sm text-secondary-600">{label}</span>
+                    )}
                   </li>
                 ))}
               </ul>

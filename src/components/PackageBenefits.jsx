@@ -17,9 +17,9 @@ export default function PackageBenefits() {
       <section className="exp-custom" aria-labelledby="exp-custom-title">
         <span className="exp-studio">✧ Tailor-Made Design Studio</span>
         <h2 id="exp-custom-title">Looking for an itinerary not listed here?</h2>
-        <p>Build your own custom trip or collaborate directly with our travel architects.<br />Combine multi-country journeys, private escapes, or intimate celebrations.</p>
+        <p>Choose a package and tailor your departure, group size, and accommodation.<br />For a trip beyond the catalog, contact the concierge.</p>
         <div className="exp-custom-actions">
-          <a className="exp-button" href="mailto:support@wanderlytravel.com?subject=Build%20my%20custom%20trip"><svg aria-hidden="true"><use href="/icons.svg#sliders" /></svg>Build Custom Trip</a>
+          <span role="link" aria-disabled="true" className="exp-button cursor-not-allowed opacity-65"><svg aria-hidden="true"><use href="/icons.svg#sliders" /></svg>Build Custom Trip</span>
           <a className="exp-button exp-button-muted" href="mailto:support@wanderlytravel.com?subject=Concierge%20consultation"><svg aria-hidden="true"><use href="/icons.svg#calendar" /></svg>Book Concierge Consultation</a>
         </div>
       </section>

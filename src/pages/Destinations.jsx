@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import DestinationCard from '../components/DestinationCard'
 import { getDestinations } from '../api'
+import usePackages from '../usePackages'
 import DestinationFilters from '../components/DestinationFilters'
 import CustomTravelSection from '../components/CustomTravelSection'
 import { defaultFilters, filterDestinations, catalogScore } from '../destinationFilters'
@@ -11,6 +12,8 @@ import { defaultFilters, filterDestinations, catalogScore } from '../destination
 const pageSize = 8
 
 export default function Destinations() {
+  const packageCatalog = usePackages()
+  const destinationsWithPackages = new Set(packageCatalog?.data?.flatMap(trip => trip.destinationIds ?? []).map(String))
   const [searchParams, setSearchParams] = useSearchParams()
   const [destinations, setDestinations] = useState([])
   const [loading, setLoading] = useState(true)
@@ -120,6 +123,7 @@ export default function Destinations() {
                     <DestinationCard
                       key={destination.id}
                       destination={destination}
+                      hasPackages={destinationsWithPackages.has(String(destination.id))}
                     />
                   ))}
                 </div>

@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 const photos = {
   1: {
     local: '/images/amalfi.jpg',
@@ -82,7 +84,7 @@ const dollars = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 })
 
-export default function DestinationCard({ destination }) {
+export default function DestinationCard({ destination, hasPackages }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-secondary-100/60 bg-white">
       <div className="relative bg-tertiary-100">
@@ -120,16 +122,13 @@ export default function DestinationCard({ destination }) {
               <span className="text-xs">/ {destination.durationDays} days</span>
             </p>
           </div>
-          <a
-            href="#"
-            onClick={(event) => event.preventDefault()}
-            aria-disabled="true"
-            title="Page not connected yet"
-            aria-label={`Explore ${destination.name}`}
+          {hasPackages && <Link
+            to={`/packages?destination=${encodeURIComponent(destination.id)}`}
+            aria-label={`View packages for ${destination.name}`}
             className="rounded-lg bg-primary-700 px-3 py-2 text-sm font-semibold text-white hover:bg-primary-800"
           >
-            Explore
-          </a>
+            View packages
+          </Link>}
         </div>
       </div>
     </article>

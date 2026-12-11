@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
-import { packages } from '../packages'
-
-const homePackages = packages.slice(0, 3)
+import { formatPackagePrice } from '../packageApi'
+import usePackages from '../usePackages'
 
 export default function PopularPackages() {
+  const catalog = usePackages()
+  const homePackages = catalog?.data?.slice(0, 3) ?? []
+
   return (
     <section className="packages-section" aria-labelledby="packages-title">
       <div className="home-container home-section">
@@ -37,6 +39,9 @@ export default function PopularPackages() {
             </svg>
           </Link>
         </div>
+        {!catalog && <p role="status">Loading travel packages…</p>}
+        {catalog?.error && <p role="alert">{catalog.error}</p>}
+        {catalog?.data?.length === 0 && <p role="status">No travel packages are available yet.</p>}
         <div className="package-grid">
           {homePackages.map((trip) => (
             <article className="package-card" key={trip.id}>
@@ -75,11 +80,11 @@ export default function PopularPackages() {
                 <div className="card-bottom">
                   <div>
                     <span className="price-caption">All-inclusive from</span>
-                    <strong>${trip.price.toLocaleString('en-US')}</strong>
+                    <strong>{formatPackagePrice(trip.price, trip.currency)}</strong>
                   </div>
                   <Link
                     className="home-button"
-                    to="/packages"
+                    to={`/packages/${trip.id}`}
                   >
                     View Details
                   </Link>

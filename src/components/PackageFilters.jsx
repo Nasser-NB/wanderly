@@ -1,6 +1,4 @@
-import { packageStyles } from '../packages'
-
-export default function PackageFilters({ filters, onChange, onReset }) {
+export default function PackageFilters({ filters, onChange, onReset, styles }) {
   return (
     <section className="exp-filters" aria-label="Filter travel packages">
       <div className="exp-filter-row">
@@ -21,7 +19,7 @@ export default function PackageFilters({ filters, onChange, onReset }) {
       </div>
       <div className="exp-style-row" role="group" aria-label="Travel style">
         <span>Style:</span>
-        {['', ...packageStyles].map(style => <button key={style} type="button" aria-pressed={filters.style === style} onClick={() => onChange('style', style)}>{style || 'All Styles'}</button>)}
+        {['', ...styles].map(style => <button key={style} type="button" aria-pressed={filters.style === style} onClick={() => onChange('style', style)}>{style || 'All Styles'}</button>)}
         {(filters.query || filters.duration || filters.continent || filters.budget || filters.style) && <button type="button" className="exp-reset" onClick={onReset}>Reset filters</button>}
       </div>
     </section>

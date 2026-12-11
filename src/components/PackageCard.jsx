@@ -1,4 +1,7 @@
-export default function PackageCard({ trip, saved, onSave, onDetails }) {
+import { Link } from 'react-router'
+import { formatPackagePrice } from '../packageApi'
+
+export default function PackageCard({ trip, saved, onSave, catalogPath }) {
   return (
     <article className="exp-card">
       <div className="exp-photo">
@@ -17,8 +20,8 @@ export default function PackageCard({ trip, saved, onSave, onDetails }) {
         <h2>{trip.name}</h2>
         <p className="exp-description">{trip.description}</p>
         <div className="exp-perks">{trip.perks.map(([, label]) => <span key={label}>{label}</span>)}</div>
-        <ul className="exp-highlights">{trip.highlights.map(highlight => <li key={highlight}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>{highlight}</li>)}</ul>
-        <div className="exp-card-bottom"><div><strong>${trip.price.toLocaleString('en-US')}</strong><small>per person / all-inclusive</small></div><button type="button" className="exp-button" aria-label={`View details for ${trip.name}`} onClick={onDetails}>View Details <span aria-hidden="true">→</span></button></div>
+        <ul className="exp-highlights">{trip.highlights.slice(0, 2).map(({ title: highlight }) => <li key={highlight}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>{highlight}</li>)}</ul>
+        <div className="exp-card-bottom"><div><strong>{formatPackagePrice(trip.price, trip.currency)}</strong><small>per person / all-inclusive</small></div><Link to={`/packages/${trip.id}`} state={{ catalogPath }} className="exp-button" aria-label={`View details for ${trip.name}`}>View Details <span aria-hidden="true">→</span></Link></div>
       </div>
     </article>
   )

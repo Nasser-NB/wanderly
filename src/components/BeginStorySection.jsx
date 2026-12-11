@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 export default function BeginStorySection() {
   return (
     <section className="closing-cta">
@@ -10,24 +12,17 @@ export default function BeginStorySection() {
           masterpiece.
         </p>
         <div className="cta-actions">
-          <a
-            href="#"
-            onClick={(event) => event.preventDefault()}
-            aria-disabled="true"
-            title="Page not connected yet"
-            className="home-button"
+          <span role="link" aria-disabled="true"
+            className="home-button cursor-not-allowed opacity-65"
           >
             Build Your Trip
-          </a>
-          <a
-            href="#"
-            onClick={(event) => event.preventDefault()}
-            aria-disabled="true"
-            title="Page not connected yet"
+          </span>
+          <Link
+            to="/packages"
             className="home-button secondary"
           >
             Browse All Packages
-          </a>
+          </Link>
         </div>
       </div>
     </section>
