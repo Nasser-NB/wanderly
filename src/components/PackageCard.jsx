@@ -1,51 +1,28 @@
-import Icon from "./Icon.jsx";
+import { Link } from 'react-router'
+import { formatPackagePrice } from '../packageApi'
 
-function PackageCard({ image, tag, duration, departure, group, title, text, price }) {
+export default function PackageCard({ trip, saved, onSave, catalogPath }) {
   return (
-    <div className="flex flex-col justify-between overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-md">
-      <div>
-        <div className="relative h-52 overflow-hidden">
-          <img
-            src={image}
-            alt={title}
-            className="h-full w-full object-cover transition duration-500 hover:scale-105"
-          />
-          <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-label-md">
-            {tag}
-          </span>
-          <span className="absolute right-3 bottom-3 flex items-center gap-1 rounded bg-secondary/80 px-2 py-1 text-label-md text-white">
-            <Icon name="schedule" size={16} />
-            {duration}
-          </span>
-        </div>
-
-        <div className="p-4">
-          <div className="flex items-center gap-2 text-label-md text-neutral">
-            <span className="flex items-center gap-1">
-              <Icon name="flight_takeoff" size={16} className="text-primary" />
-              {departure}
-            </span>
-            <span>•</span>
-            <span className="text-primary">{group}</span>
-          </div>
-          <h3 className="mt-2 text-title-md">{title}</h3>
-          <p className="mt-1 text-body-sm text-neutral">{text}</p>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between p-4 pt-0">
-        <div>
-          <p className="text-body-sm text-neutral">From</p>
-          <p className="text-price-display">
-            {price} <span className="text-body-sm text-neutral">/ person</span>
-          </p>
-        </div>
-        <button className="rounded-xl bg-primary px-4 py-2 text-label-lg text-white transition hover:bg-primary-600">
-          View Details
+    <article className="exp-card">
+      <div className="exp-photo">
+        <img src={trip.image} alt={trip.alt} loading="lazy" />
+        <span className="exp-region">{trip.region}</span>
+        <button className="exp-save" type="button" aria-label={`${saved ? 'Unsave' : 'Save'} ${trip.name}`} aria-pressed={saved} onClick={onSave}>
+          <svg width="18" height="18" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><use href="/icons.svg#bookmark" /></svg>
         </button>
+        <div className="exp-photo-meta">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 2" /></svg>{trip.days} Days / {trip.nights} Nights</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/icons.svg#pin" /></svg>{trip.location}</span>
+        </div>
       </div>
-    </div>
-  );
+      <div className="exp-card-body">
+        <div className="exp-rating-row"><span className="exp-rating"><b>★</b> {trip.rating.toFixed(2)} <span>({trip.reviewCount})</span></span><span>{trip.theme}</span></div>
+        <h2>{trip.name}</h2>
+        <p className="exp-description">{trip.description}</p>
+        <div className="exp-perks">{trip.perks.map(([, label]) => <span key={label}>{label}</span>)}</div>
+        <ul className="exp-highlights">{trip.highlights.slice(0, 2).map(({ title: highlight }) => <li key={highlight}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>{highlight}</li>)}</ul>
+        <div className="exp-card-bottom"><div><strong>{formatPackagePrice(trip.price, trip.currency)}</strong><small>per person / all-inclusive</small></div><Link to={`/packages/${trip.id}`} state={{ catalogPath }} className="exp-button" aria-label={`View details for ${trip.name}`}>View Details <span aria-hidden="true">→</span></Link></div>
+      </div>
+    </article>
+  )
 }
-
-export default PackageCard;

@@ -1,0 +1,83 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "photos": [
+    {
+      "file": "swiss-glacier.jpg",
+      "photographer": "Giorgi Iremadze",
+      "source": "https://www.pexels.com/photo/lake-in-the-middle-of-mountains-6593144/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "kyoto-kiyomizu.jpg",
+      "photographer": "Kyle Kroeger",
+      "source": "https://www.pexels.com/photo/temple-1673978/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "patagonia-ice.jpg",
+      "photographer": "Adrien Daurenjou",
+      "source": "https://www.pexels.com/photo/scenic-ice-glacier-in-patagonia-21815169/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "serengeti-elephants.jpg",
+      "photographer": "Brett Bennett",
+      "source": "https://www.pexels.com/photo/elephants-on-savanna-20095107/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "serengeti-herd.jpg",
+      "photographer": "Aleksandr Volkov",
+      "source": "https://www.pexels.com/photo/elephants-on-green-grass-field-6997164/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "milos-coast.jpg",
+      "photographer": "Daciana Cristina Visan",
+      "source": "https://www.pexels.com/photo/scenic-milos-bay-with-boats-and-cliffs-32137725/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "milos-sarakiniko.jpg",
+      "photographer": "Dimitris Mourousiadis",
+      "source": "https://www.pexels.com/photo/aerial-view-of-people-on-rocky-island-along-a-body-of-water-6359754/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "wadi-rum.jpg",
+      "photographer": "Jennifer",
+      "source": "https://www.pexels.com/photo/scenic-desert-landscape-in-wadi-rum-jordan-36722264/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "wadi-rum-valley.jpg",
+      "photographer": "Jennifer",
+      "source": "https://www.pexels.com/photo/stunning-desert-landscape-in-wadi-rum-jordan-36721957/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "costa-rica-waterfall.jpg",
+      "photographer": "Enrique Hidalgo",
+      "source": "https://www.pexels.com/photo/scenic-waterfall-in-costa-rican-rainforest-32598063/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "costa-rica-jungle.jpg",
+      "photographer": "Derek Sutton",
+      "source": "https://www.pexels.com/photo/iron-bridge-in-a-jungle-16806198/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "seychelles-granite.jpg",
+      "photographer": "mysurrogateband",
+      "source": "https://www.pexels.com/photo/scenic-beach-with-granite-boulders-in-seychelles-31421280/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    },
+    {
+      "file": "seychelles-palms.jpg",
+      "photographer": "Holger Wulschlaeger",
+      "source": "https://www.pexels.com/photo/photo-of-palm-trees-naer-ocean-5044866/",
+      "modifications": "Resized to 1100px wide and compressed by Pexels image service"
+    }
+  ]
+}
