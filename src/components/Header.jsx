@@ -1,66 +1,118 @@
-import { useState } from "react";
-import Icon from "./Icon.jsx";
+import { Link, useLocation } from 'react-router'
 
-function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const navigation = [
+  ['Home', '/'],
+  ['Destinations', '/destinations'],
+  ['Travel Packages', '/packages'],
+  ['Build Your Trip', '/build-your-trip'],
+  ['Favorites', '/favorites'],
+  ['About Us', '/about'],
+  ['Contact', '/contact'],
+]
 
-  function handleMenuClick() {
-    setIsMenuOpen(!isMenuOpen);
-  }
+export default function Header() {
+  const { pathname } = useLocation()
+  const activePath = pathname.startsWith('/packages/') || pathname.startsWith('/checkout/') ? '/packages' : pathname
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-12">
-        <a href="#" className="flex items-center gap-2">
-          <Icon name="explore" size={28} className="text-primary" />
-          <span className="font-heading text-headline-sm">Wanderly</span>
-        </a>
-
-        <nav className="hidden items-center gap-6 xl:flex">
-          <a href="#" className="text-label-lg text-neutral hover:text-secondary">Home</a>
-          <a href="#" className="text-label-lg text-primary">Destinations</a>
-          <a href="#" className="text-label-lg text-neutral hover:text-secondary">Travel Packages</a>
-          <a href="#" className="text-label-lg text-neutral hover:text-secondary">Build Your Trip</a>
-          <a href="#" className="text-label-lg text-neutral hover:text-secondary">Favorites</a>
-          <a href="#" className="text-label-lg text-neutral hover:text-secondary">About Us</a>
-          <a href="#" className="text-label-lg text-neutral hover:text-secondary">Contact</a>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <button className="flex h-10 w-10 items-center justify-center rounded-full text-neutral hover:bg-surface-container">
-            <Icon name="search" size={22} />
-          </button>
-          <a href="#" className="flex h-10 w-10 items-center justify-center rounded-full text-neutral hover:bg-surface-container">
-            <Icon name="bookmark" size={22} />
-          </a>
-          <a href="#" className="hidden rounded-xl bg-primary px-6 py-2 text-label-lg text-white hover:bg-primary-600 sm:block">
-            Book Now
-          </a>
-          <button
-            onClick={handleMenuClick}
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-surface-container xl:hidden"
+    <header className="border-b border-secondary-100/50 bg-white">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3 sm:px-8">
+        <Link
+          to="/"
+          className="inline-flex shrink-0 items-center gap-2 font-heading text-lg font-medium text-secondary"
+          aria-label="Wanderly home"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            className="size-5 text-primary-700"
+            aria-hidden="true"
           >
-            <Icon name={isMenuOpen ? "close" : "menu"} size={26} />
-          </button>
-        </div>
-      </div>
-
-      {isMenuOpen ? (
-        <nav className="flex flex-col gap-4 border-t border-surface-container px-5 py-4 xl:hidden">
-          <a href="#" className="text-label-lg text-neutral">Home</a>
-          <a href="#" className="text-label-lg text-primary">Destinations</a>
-          <a href="#" className="text-label-lg text-neutral">Travel Packages</a>
-          <a href="#" className="text-label-lg text-neutral">Build Your Trip</a>
-          <a href="#" className="text-label-lg text-neutral">Favorites</a>
-          <a href="#" className="text-label-lg text-neutral">About Us</a>
-          <a href="#" className="text-label-lg text-neutral">Contact</a>
-          <a href="#" className="rounded-xl bg-primary py-2 text-center text-label-lg text-white sm:hidden">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z" />
+          </svg>
+          Wanderly
+        </Link>
+        <nav
+          id="main-navigation"
+          aria-label="Main navigation"
+          className="flex min-w-0 flex-[1_1_28rem] flex-wrap items-center justify-between gap-x-4 gap-y-3 [&>a]:shrink-0"
+        >
+          {navigation.map(([label, path]) =>
+            (
+              <Link
+                key={path}
+                to={path}
+                aria-current={activePath === path ? 'page' : undefined}
+                className={`font-label text-xs leading-4 transition-colors hover:text-primary-700 ${activePath === path ? 'font-semibold text-primary-700' : 'text-secondary'}`}
+              >
+                {label}
+              </Link>
+            ),
+          )}
+          <Link
+            to="/destinations"
+            aria-label="Search destinations"
+            className="flex size-7 items-center justify-center text-secondary hover:text-primary-700"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              className="size-4"
+              aria-hidden="true"
+            >
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m16 16 5 5" />
+            </svg>
+          </Link>
+          <Link
+            to="/favorites"
+            aria-label="Saved trips"
+            className="relative flex size-7 items-center justify-center text-secondary hover:text-primary-700"
+          >
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <use href="/icons.svg#bookmark" />
+            </svg>
+            <span aria-hidden="true" className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-primary-700 ring-2 ring-white" />
+          </Link>
+          <Link
+            to="/packages"
+            className="whitespace-nowrap rounded-lg bg-[#006b83] px-5 py-2 text-center font-label text-xs font-semibold text-white hover:bg-primary-800"
+          >
             Book Now
-          </a>
+          </Link>
+          <Link
+            to="/account"
+            aria-label="Your account"
+            className="flex size-7 items-center justify-center rounded-full bg-[#006b83] text-white hover:bg-primary-800"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              className="size-4"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="3" />
+              <path d="M5 20v-2a7 7 0 0 1 14 0v2H5Z" />
+            </svg>
+          </Link>
         </nav>
-      ) : null}
+      </div>
     </header>
-  );
+  )
 }
-
-export default Header;

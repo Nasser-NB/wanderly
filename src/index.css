@@ -126,8 +126,9 @@
 }
 
 @layer base {
+  html { scroll-behavior: smooth; }
   body {
-    @apply bg-surface font-sans text-body-md text-secondary antialiased;
+    @apply bg-[#f6f8ff] font-sans text-neutral-700 antialiased;
   }
 
   h1,
@@ -138,4 +139,13 @@
   h6 {
     @apply font-heading text-secondary;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-700);
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
