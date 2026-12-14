@@ -1,3 +1,4 @@
+import { today } from './tripPlan'
 import { getPackageGallery } from './packagePhotos.js'
 
 const packagesUrl = 'https://6b1a5f539db001fe3a89621b.mockapi.io/packages'
@@ -17,6 +18,7 @@ function normalizePackage(record) {
 
   return {
     ...record,
+    departures: record.departures.filter(item => item.startDate >= today()),
     gallery: getPackageGallery(record),
     id: String(record.id),
     highlights: record.highlights.map(highlight => typeof highlight === 'string' ? { title: highlight } : highlight),

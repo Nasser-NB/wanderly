@@ -5,6 +5,7 @@ export default function usePackages(id, attempt = 0) {
   const [result, setResult] = useState(null)
 
   useEffect(() => {
+    if (id === null) return
     const controller = new AbortController()
     const request = id ? getPackage(id, controller.signal) : getPackages(controller.signal)
     request.then(

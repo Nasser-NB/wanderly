@@ -1,26 +1,18 @@
 import { useState } from 'react'
+import { readList } from './tripPlan'
 
-const key = 'wanderly:saved-packages'
-
-function readSaved() {
-  try {
-    const items = JSON.parse(localStorage.getItem(key))
-    return Array.isArray(items) ? items.map(String) : []
-  } catch {
-    return []
-  }
-}
-
-export default function useSavedPackages() {
-  const [saved, setSaved] = useState(readSaved)
-  function toggleSaved(id) {
-    const next = saved.includes(id) ? saved.filter(item => item !== id) : [...saved, id]
+export default function useSavedPackages(key = 'wanderly:saved-packages') {
+  const [saved, setSaved] = useState(() => readList(key))
+  function update(next) {
+    localStorage.setItem(key, JSON.stringify(next))
     setSaved(next)
+  }
+  function toggleSaved(id) {
     try {
-      localStorage.setItem(key, JSON.stringify(next))
+      update(saved.includes(id) ? saved.filter(item => item !== id) : [...saved, id])
     } catch {
-      // Keep favorites available until navigation when storage is unavailable.
+      window.alert('Allow local storage to save your favorites.')
     }
   }
-  return { saved, toggleSaved }
+  return { saved, toggleSaved, update }
 }

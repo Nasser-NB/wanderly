@@ -1,6 +1,7 @@
+import { Link } from 'react-router'
 import Icon from "./Icon.jsx";
 
-function MilestoneStep({ icon, title, text, link, due = "" }) {
+function MilestoneStep({ icon, title, text, link, to, due = "" }) {
   return (
     <div className="flex gap-3">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
@@ -14,9 +15,9 @@ function MilestoneStep({ icon, title, text, link, due = "" }) {
           ) : null}
         </div>
         <p className="mt-1 text-body-sm text-neutral">{text}</p>
-        <a href="#" className="mt-1 inline-block text-label-md text-primary hover:underline">
+        <Link to={to} className="mt-1 inline-block text-label-md text-primary hover:underline">
           {link}
-        </a>
+        </Link>
       </div>
     </div>
   );

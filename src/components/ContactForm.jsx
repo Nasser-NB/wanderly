@@ -59,7 +59,7 @@ function ContactForm() {
           <div>
             <h4 className="text-title-md">Thanks for reaching out!</h4>
             <p className="text-body-sm text-neutral">
-              A dedicated destination specialist has received your requirements and will contact you within 4 hours.
+              Your sample message has been saved. No email was sent.
             </p>
           </div>
         </div>
@@ -67,6 +67,7 @@ function ContactForm() {
 
       <p className="text-label-md text-primary uppercase">Start A Conversation</p>
       <h2 className="mt-1 text-headline-md">Design Your Custom Itinerary</h2>
+      <p className="mt-2 text-body-sm text-neutral">Use sample contact details. This form saves demo messages to a public service.</p>
       <p className="mt-1 text-neutral">
         Complete the brief below and our curators will orchestrate your voyage down to the finest detail.
       </p>
@@ -162,7 +163,7 @@ function ContactForm() {
           </button>
           <p className="flex items-center gap-1 text-body-sm text-neutral">
             <Icon name="verified_user" size={18} className="text-primary" />
-            Guaranteed response within 4 hours
+            Demo inquiries only
           </p>
         </div>
       </form>

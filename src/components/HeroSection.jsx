@@ -1,3 +1,4 @@
+import { today } from '../tripPlan'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 
@@ -91,6 +92,7 @@ export default function HeroSection() {
               <input
                 aria-label="Departure date"
                 type="date"
+                min={today()}
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
               />

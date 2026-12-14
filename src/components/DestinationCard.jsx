@@ -84,7 +84,7 @@ const dollars = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 })
 
-export default function DestinationCard({ destination, saved = false, onSave }) {
+export default function DestinationCard({ destination, saved = false, onSave, preferences }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-secondary-100/60 bg-white">
       <div className="relative bg-tertiary-100">
@@ -124,7 +124,7 @@ export default function DestinationCard({ destination, saved = false, onSave }) 
             </p>
           </div>
           <Link
-            to={`/destinations/${encodeURIComponent(destination.id)}`}
+            to={{ pathname: `/destinations/${encodeURIComponent(destination.id)}`, search: preferences }}
             aria-label={`View details for ${destination.name}`}
             className="rounded-lg bg-primary-700 px-3 py-2 text-sm font-semibold text-white hover:bg-primary-800"
           >

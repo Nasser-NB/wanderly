@@ -1,0 +1,28 @@
+@layer components {
+  .studio { @apply bg-[#f6f8ff] text-sm text-secondary; }
+  .studio-wrap { @apply mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-14; }
+  .studio h1 { @apply mt-3 mb-4 text-4xl font-bold leading-[1.1] tracking-[-0.045em] sm:text-5xl lg:text-[3.45rem]; }
+  .studio h2 { @apply text-xl font-semibold tracking-tight; }
+  .studio h3 { @apply text-base font-semibold leading-snug; }
+  .studio-lead { @apply max-w-2xl text-base leading-relaxed text-secondary-700 sm:text-lg; }
+  .studio-panel { @apply min-w-0 rounded-2xl border border-secondary-100/40 bg-white p-5 shadow-sm sm:p-7; }
+  .studio-kicker { @apply mb-1 text-xs font-medium tracking-wide text-primary-700 uppercase; }
+  .studio-badge { @apply inline-flex rounded-full bg-[#cfe5ff] px-4 py-1.5 text-xs font-medium; }
+  .studio-tag { @apply inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-medium; }
+  .studio-choice { @apply overflow-hidden rounded-xl border border-transparent bg-surface-low text-left transition hover:border-primary-300; }
+  .studio-choice[aria-pressed=true] { @apply border-primary-700 bg-white shadow-md ring-1 ring-primary-700; }
+  .studio-field { @apply grid min-w-0 content-start gap-2 rounded-xl bg-surface-low p-4 font-medium; }
+  .studio-round { @apply grid size-8 place-items-center rounded-full bg-white text-base shadow-sm; }
+  .studio-light, .studio-action { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-center text-xs font-semibold transition sm:text-sm; }
+  .studio-action { @apply bg-[#006b83] text-white hover:bg-primary-800; }
+  .studio-light { @apply bg-[#e0eeff] text-secondary hover:bg-primary-100; }
+  .studio-light[aria-pressed=true] { @apply bg-secondary text-white; }
+  .studio td, .studio th { @apply px-3 py-4; }
+  .studio input { @apply accent-primary-700; }
+  .studio :disabled { @apply cursor-not-allowed opacity-50; }
+  .studio button:enabled { cursor: pointer; }
+}
+@media print {
+  #root > header, #root > footer { display: none; }
+  .studio article { break-inside: avoid; }
+}

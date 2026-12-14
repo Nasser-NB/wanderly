@@ -55,17 +55,17 @@ function DestinationDetails() {
       </div>
     );
   } else {
-    const destinationPackages = packages.filter((item) => item.destinationIds.includes(destination.id));
-    const similarDestinations = destinations.filter((item) => destination.similarDestinationIds.includes(item.id));
+    const destinationPackages = packages.filter((item) => item.destinationIds?.map(String).includes(String(destination.id)));
+    const similarDestinations = destinations.filter((item) => destination.similarDestinationIds?.map(String).includes(String(item.id)));
 
     content = (
       <>
-        <DestinationHeader destination={destination} />
+        <DestinationHeader key={id} destination={destination} />
         <PhotoGallery destination={destination} />
         <QuickFacts destination={destination} />
 
         <div className="mx-auto mt-10 grid max-w-7xl grid-cols-1 gap-10 px-5 lg:grid-cols-12 lg:px-12">
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             <Narrative name={destination.name} overview={destination.overview} facts={destination.facts} />
             <TopAttractions attractions={destination.attractions} />
             <Experiences experiences={destination.experiences} />
@@ -74,9 +74,9 @@ function DestinationDetails() {
             {destinationPackages.length > 0 ? <Packages packages={destinationPackages} /> : null}
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <div className="lg:sticky lg:top-6">
-              <BookingCard destination={destination} packages={destinationPackages} />
+              <BookingCard key={id} destination={destination} packages={destinationPackages} />
               <LocationCard location={destination.location} />
             </div>
           </div>

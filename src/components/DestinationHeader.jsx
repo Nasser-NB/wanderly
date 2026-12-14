@@ -2,25 +2,26 @@ import { useState } from "react";
 import { Link } from "react-router";
 import Icon from "./Icon.jsx";
 
-function DestinationHeader({ destination }) {
-  const [isFavorite, setIsFavorite] = useState(false);
+import useSavedPackages from '../useSavedPackages'
+import { shareText } from '../tripPlan'
 
-  function handleFavoriteClick() {
-    setIsFavorite(!isFavorite);
-  }
+function DestinationHeader({ destination }) {
+  const { saved, toggleSaved } = useSavedPackages('wanderly:favorites')
+  const isFavorite = saved.includes(String(destination.id))
+  const [message, setMessage] = useState('')
 
   return (
     <section className="bg-surface-low py-6">
       <div className="mx-auto max-w-7xl px-5 lg:px-12">
-        <div className="flex items-center gap-1 text-label-md text-neutral">
+        <div className="flex flex-wrap items-center gap-1 text-label-md text-neutral">
           <Icon name="home" size={14} />
           <Link to="/" className="hover:text-primary">Home</Link>
           <Icon name="chevron_right" size={14} />
           <Link to="/destinations" className="hover:text-primary">Destinations</Link>
           <Icon name="chevron_right" size={14} />
-          <span>{destination.continent}</span>
+          <Link to={'/destinations?q=' + encodeURIComponent(destination.continent)} className="hover:text-primary">{destination.continent}</Link>
           <Icon name="chevron_right" size={14} />
-          <span>{destination.country}</span>
+          <Link to={'/destinations?q=' + encodeURIComponent(destination.country)} className="hover:text-primary">{destination.country}</Link>
           <Icon name="chevron_right" size={14} />
           <span className="text-secondary">{destination.name}</span>
         </div>
@@ -46,15 +47,16 @@ function DestinationHeader({ destination }) {
         <p className="mt-2 max-w-2xl text-body-lg text-neutral">{destination.tagline}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <button onClick={handleFavoriteClick} className="flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-label-lg shadow-sm ">
+          <button aria-pressed={isFavorite} onClick={() => toggleSaved(String(destination.id))} className="flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-label-lg shadow-sm ">
             <Icon name="favorite" size={20} filled={isFavorite} className="text-primary" />
             {isFavorite ? "Saved in Favorites" : "Save to Favorites"}
           </button>
 
-          <button  className="flex items-center gap-2 rounded-xl  bg-white px-4 py-2 text-label-lg shadow-sm ">
+          <button onClick={async () => setMessage(await shareText(window.location.href))} className="flex items-center gap-2 rounded-xl  bg-white px-4 py-2 text-label-lg shadow-sm ">
             <Icon name="share" size={20} className="text-primary" />
             Share Itinerary
           </button>
+          <span role="status" className="self-center text-sm">{message}</span>
         </div>
       </div>
     </section>

@@ -20,16 +20,20 @@ function BookingConfirmation() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    Promise.all([getBooking(id), getDestinations()])
+    let active = true;
+    Promise.all([getBooking(id), getDestinations().catch(() => [])])
       .then(([bookingData, destinationList]) => {
+        if (!active) return;
         setBooking(bookingData);
         setDestinations(destinationList);
         setIsLoading(false);
       })
       .catch(() => {
+        if (!active) return;
         setError("We couldn't find this booking.");
         setIsLoading(false);
       });
+    return () => { active = false };
   }, [id]);
 
   let content;
@@ -46,12 +50,12 @@ function BookingConfirmation() {
       </div>
     );
   } else {
-    const destination = destinations.find((item) => item.id === booking.destinationId);
+    const destination = destinations.find((item) => String(item.id) === String(booking.destinationId));
 
     content = (
       <>
         <ConfirmationHero booking={booking} />
-        <ConfirmationActions />
+        <ConfirmationActions booking={booking} />
 
         <div className="mx-auto mt-8 grid max-w-7xl grid-cols-1 gap-6 px-5 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-8">

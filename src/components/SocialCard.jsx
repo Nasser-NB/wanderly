@@ -2,7 +2,7 @@ import Icon from "./Icon.jsx";
 
 function SocialCard({ icon, count, name, handle }) {
   return (
-    <a href="#" className="flex flex-col justify-between rounded-2xl bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+    <article className="flex flex-col justify-between rounded-2xl bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-low">
           <Icon name={icon} size={22} className="text-primary" />
@@ -13,7 +13,7 @@ function SocialCard({ icon, count, name, handle }) {
         <p className="text-title-md">{name}</p>
         <p className="text-body-sm text-neutral">{handle}</p>
       </div>
-    </a>
+    </article>
   );
 }
 

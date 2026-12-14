@@ -3,7 +3,7 @@ import FaqItem from "./FaqItem.jsx";
 
 function Faq() {
   return (
-    <section className="mx-auto max-w-3xl px-5 py-16">
+    <section id="faq" className="mx-auto max-w-3xl px-5 py-16">
       <div className="text-center">
         <p className="text-label-md text-primary uppercase">Clarity Before Departure</p>
         <h2 className="mt-1 text-headline-lg-mobile md:text-headline-lg">Frequently Asked Inquiries</h2>
@@ -17,10 +17,10 @@ function Faq() {
           question="How do bespoke custom itineraries work?"
           answer="Our private journey designers start with a consultation to understand your pace, tastes, and culinary interests. Within 72 hours, we send you a detailed plan with private villa access, local dining experiences, and private transfers. You can ask for unlimited changes until every detail is right."
         />
-        <FaqItem
+        <div id="cancellation"><FaqItem
           question="What is your cancellation and flexibility policy?"
           answer="Standard curated trips can be cancelled or moved up to 30 days before departure, with full travel credit or refundable options minus small partner fees. Your custom quote always shows the cancellation rules for each partner upfront."
-        />
+        /></div>
         <FaqItem
           question="Are commercial and chartered flights included?"
           answer="Yes. Our air concierge desk handles long-haul business class bookings, private island flights, and helicopter transfers, and connects them with local chauffeurs so your journey runs smoothly from start to finish."

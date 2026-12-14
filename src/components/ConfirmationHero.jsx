@@ -5,9 +5,13 @@ function ConfirmationHero({ booking }) {
   const [isCopied, setIsCopied] = useState(false);
   const reference = `WND-${booking.id}`;
 
-  function handleCopyClick() {
-    navigator.clipboard.writeText(reference);
-    setIsCopied(true);
+  async function handleCopyClick() {
+    try {
+      await navigator.clipboard.writeText(reference)
+      setIsCopied(true)
+    } catch {
+      window.prompt('Copy booking reference', reference)
+    }
   }
 
   return (
@@ -20,11 +24,11 @@ function ConfirmationHero({ booking }) {
           <div>
             <p className="flex items-center gap-1 text-label-md text-primary uppercase">
               <Icon name="check_circle" size={16} />
-              Official Booking Confirmation
+              Booking Confirmation
             </p>
             <h1 className="mt-1 text-headline-lg-mobile md:text-headline-lg">Your Adventure Awaits!</h1>
             <p className="mt-2 max-w-xl text-neutral">
-              Congratulations! Your booking for the <strong className="text-secondary">{booking.packageName}</strong> has been confirmed. Your concierge will contact you shortly with your full itinerary.
+              Congratulations! Your booking for the <strong className="text-secondary">{booking.packageName}</strong> has been confirmed. This is a simulated booking. No payment was taken.
             </p>
           </div>
         </div>
@@ -34,7 +38,7 @@ function ConfirmationHero({ booking }) {
           <div className="mt-1 flex items-center justify-between">
             <span className="text-headline-sm">#{reference}</span>
             <button
-              onClick={handleCopyClick}
+              aria-label={isCopied ? 'Reference copied' : 'Copy reference'} onClick={handleCopyClick}
               className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-low hover:bg-surface-container"
             >
               <Icon name={isCopied ? "done" : "content_copy"} size={18} className={isCopied ? "text-primary" : ""} />
@@ -43,7 +47,7 @@ function ConfirmationHero({ booking }) {
 
           <p className="mt-3 flex items-center gap-2 text-label-md text-primary uppercase">
             <span className="h-2 w-2 rounded-full bg-primary"></span>
-            Confirmed & Guaranteed
+            Reservation confirmed
           </p>
 
           <div className="mt-4 flex items-center gap-3 border-t border-surface-container pt-4">

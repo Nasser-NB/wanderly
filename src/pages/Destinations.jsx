@@ -24,6 +24,10 @@ export default function Destinations() {
     setFavorites(next)
     try { localStorage.setItem('wanderly:favorites', JSON.stringify(next)) } catch { /* Keep this session's selection when storage is unavailable. */ }
   }
+  const preferences = new URLSearchParams()
+  for (const key of ['departure', 'travelers']) {
+    if (searchParams.has(key)) preferences.set(key, searchParams.get(key))
+  }
   const query = searchParams.get('q') || ''
   function setQuery(value) {
     setPage(1)
@@ -126,6 +130,7 @@ export default function Destinations() {
                 <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                   {visible.map((destination) => (
                     <DestinationCard
+                      preferences={preferences.toString()}
                       key={destination.id}
                       destination={destination}
                       saved={favorites.includes(String(destination.id))}

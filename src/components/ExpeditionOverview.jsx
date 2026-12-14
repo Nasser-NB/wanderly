@@ -5,9 +5,9 @@ function formatDate(date) {
 }
 
 function ExpeditionOverview({ booking, destination }) {
-  const startDate = new Date(booking.travelDate);
-  const endDate = new Date(booking.travelDate);
-  endDate.setDate(endDate.getDate() + Number(booking.days));
+  const startDate = new Date(booking.travelDate + 'T00:00:00');
+  const endDate = new Date(booking.travelDate + 'T00:00:00');
+  endDate.setDate(endDate.getDate() + Number(booking.days) - 1);
 
   return (
     <section className="rounded-2xl bg-white p-6 shadow-sm">
@@ -40,6 +40,8 @@ function ExpeditionOverview({ booking, destination }) {
             </p>
           </div>
 
+          {booking.accommodation && <p>{booking.accommodation}</p>}
+          {booking.experiences?.length > 0 && <p>{booking.experiences.join(' · ')}</p>}
           <div className="rounded-xl bg-surface-low p-3">
             <p className="text-label-md text-neutral uppercase">Travelers</p>
             <p className="mt-1 flex items-center gap-2 text-title-md">
@@ -52,7 +54,7 @@ function ExpeditionOverview({ booking, destination }) {
             <p className="text-label-md text-neutral uppercase">Travel Style</p>
             <p className="mt-1 flex items-start gap-2 text-body-sm">
               <Icon name="explore" size={18} className="text-primary" />
-              {destination.style}
+              {booking.pace || destination.style}
             </p>
           </div>
         </div>

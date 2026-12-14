@@ -2,8 +2,8 @@ import Icon from "./Icon.jsx";
 
 function FactItem({ icon, title, value }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-tertiary">
+    <div className="flex min-w-0 items-center gap-2 wrap-anywhere">
+      <div className="flex size-8 shrink-0 sm:size-10 items-center justify-center rounded-xl bg-tertiary">
         <Icon name={icon} size={22} className="text-primary" />
       </div>
       <div>

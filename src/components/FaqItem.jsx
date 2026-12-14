@@ -10,7 +10,7 @@ function FaqItem({ question, answer }) {
 
   return (
     <div className="rounded-xl bg-white shadow-sm">
-      <button onClick={handleClick} className="flex w-full items-center justify-between gap-4 p-4 text-left">
+      <button aria-expanded={isOpen} onClick={handleClick} className="flex w-full items-center justify-between gap-4 p-4 text-left">
         <span className="text-title-md">{question}</span>
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-low text-primary">
           <Icon name={isOpen ? "keyboard_arrow_up" : "keyboard_arrow_down"} size={20} />

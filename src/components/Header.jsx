@@ -12,7 +12,10 @@ const navigation = [
 
 export default function Header() {
   const { pathname } = useLocation()
-  const activePath = pathname.startsWith('/packages/') || pathname.startsWith('/checkout/') ? '/packages' : pathname
+  let activePath = pathname
+  if (pathname.startsWith('/packages/') || pathname.startsWith('/checkout/')) activePath = '/packages'
+  if (pathname.startsWith('/destinations/') || pathname.startsWith('/checkout/destination-')) activePath = '/destinations'
+  if (pathname === '/itinerary-summary') activePath = '/build-your-trip'
 
   return (
     <header className="border-b border-secondary-100/50 bg-white">
@@ -86,7 +89,6 @@ export default function Header() {
             >
               <use href="/icons.svg#bookmark" />
             </svg>
-            <span aria-hidden="true" className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-primary-700 ring-2 ring-white" />
           </Link>
           <Link
             to="/packages"
@@ -95,8 +97,8 @@ export default function Header() {
             Book Now
           </Link>
           <Link
-            to="/account"
-            aria-label="Your account"
+            to="/about#team"
+            aria-label="Our team"
             className="flex size-7 items-center justify-center rounded-full bg-[#006b83] text-white hover:bg-primary-800"
           >
             <svg
