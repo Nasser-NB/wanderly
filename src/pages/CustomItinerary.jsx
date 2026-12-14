@@ -1,3 +1,5 @@
+import useDestinations from '../useDestinations'
+import { planTrip } from '../tripPlan'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import Header from '../components/Header'
@@ -35,7 +37,7 @@ function ItineraryHero({ trip, selection }) {
           <span className="rounded-full bg-[#d2e4fb] px-2.5 py-1 text-[.68rem] font-medium text-primary-800">{trip.theme}</span>
         </div>
         <div className="flex w-full flex-wrap items-end justify-between gap-x-5 gap-y-2 bg-linear-to-t from-secondary-950 via-secondary-950/75 to-transparent px-4 pt-8 pb-4 sm:px-5">
-          <div><p className="text-[.65rem] font-semibold tracking-wide uppercase">Departure window</p><p className="mt-1 font-heading text-lg font-bold">{departure ? `${bookingDate(departure.startDate)} – ${bookingDate(departure.endDate)}` : 'No departure selected'}</p></div>
+          <div><p className="text-[.65rem] font-semibold tracking-wide uppercase">Departure window</p><p className="mt-1 font-heading text-lg font-bold">{departure?.startDate ? `${bookingDate(departure.startDate)} – ${bookingDate(departure.endDate)}` : 'No departure selected'}</p></div>
           <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium"><span className="flex items-center gap-1.5"><Icon name="calendar" className="size-3.5" />{trip.days} days / {trip.nights} nights</span><span className="flex items-center gap-1.5"><Icon name="users" className="size-3.5" />{travelers} {travelers === 1 ? 'traveler' : 'travelers'}</span></p>
         </div>
       </div>
@@ -162,6 +164,7 @@ function FinancialSummary({ trip, selection, price }) {
         <dl className="mt-4 grid gap-3 text-xs">
           <div className="flex justify-between gap-3"><dt className="font-medium text-secondary">Base journey<span className="mt-1 block font-normal text-secondary-600">{trip.days} days / {trip.nights} nights</span></dt><dd className="font-semibold text-secondary">{price(base)}</dd></div>
           <div className="flex justify-between gap-3"><dt className="font-medium text-secondary">Accommodation<span className="mt-1 block font-normal text-secondary-600">{room?.name ?? 'Standard room'}</span></dt><dd className="font-semibold text-secondary">{roomTotal ? price(roomTotal) : 'Included'}</dd></div>
+          {trip.activities > 0 && <div className="flex justify-between"><dt>Experiences</dt><dd>{price(trip.activities)}</dd></div>}
           {trip.perks.map(([, name]) => <div className="flex justify-between gap-3" key={name}><dt>{name}</dt><dd className="text-primary-800">Included</dd></div>)}
         </dl>
         <div className={`mt-4 ${panel}`} aria-live="polite">
@@ -173,9 +176,9 @@ function FinancialSummary({ trip, selection, price }) {
             <Icon name="calendar" className="text-primary-800" />
             <div><h3 className="font-semibold">Flexible Deposit Option</h3><p className="mt-1 leading-relaxed">Sample deposit of {price(deposit)} ({bookingPolicy.depositPercent}%). The balance is due {bookingPolicy.balanceDueDaysBeforeDeparture} days before departure.</p></div>
           </section>}
-          <Link className={`mt-3 print:hidden ${primary}`} to={`/checkout/${trip.id}?${bookingSearch(selection, { from: 'itinerary' })}`}>Proceed to Final Booking <Icon name="arrow" /></Link>
+          <Link className={`mt-3 print:hidden ${primary}`} to={`/checkout/${trip.id}?${trip.query ? trip.query + "&from=itinerary" : bookingSearch(selection, { from: "itinerary" })}`}>Proceed to Final Booking <Icon name="arrow" /></Link>
         </> : <p className="mt-3 text-xs" role="status">Choose an available departure to proceed.</p>}
-        <Link to="/build-your-trip" className="mt-2 flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#e0edfc] px-3 py-2 text-center text-xs font-semibold text-secondary-600 hover:bg-[#cfdef0] print:hidden"><Icon name="sliders" />Modify Configuration / Back to Trip Builder</Link>
+        <Link to={trip?.query ? '/build-your-trip?' + trip.query : '/build-your-trip'} className="mt-2 flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#e0edfc] px-3 py-2 text-center text-xs font-semibold text-secondary-600 hover:bg-[#cfdef0] print:hidden"><Icon name="sliders" />Modify Configuration / Back to Trip Builder</Link>
         {bookingPolicy.freeCancellationDaysBeforeDeparture > 0 && <p className="mt-3 flex items-start gap-2 border-t border-[#e0edfc] pt-3 text-xs"><Icon name="calendar" className="text-primary-800" />Sample cancellation window: up to {bookingPolicy.freeCancellationDaysBeforeDeparture} days before departure.</p>}
       </section>
       <section className={`flex items-start gap-3 print:hidden ${card}`}>
@@ -195,7 +198,7 @@ function ItineraryContent({ trip, packages, params, setParams }) {
 
   async function share() {
     const url = new URL(window.location.href)
-    url.search = bookingSearch(selection, { trip: trip.id })
+    url.search = trip.query ?? bookingSearch(selection, { trip: trip.id })
     try {
       await navigator.clipboard.writeText(url.href)
       setShareResult({ copied: true })
@@ -213,7 +216,7 @@ function ItineraryContent({ trip, packages, params, setParams }) {
           <p className="mt-2 max-w-2xl leading-relaxed">Review your personalized travel schedule, selected stays, and estimated pricing before finalizing your booking.</p>
         </div>
         <div className="summary-toolbar print:hidden">
-          <button className={secondary} type="button" aria-expanded={editing} aria-controls="itinerary-options" onClick={() => setEditing(current => !current)}><Icon name="sliders" />{editing ? 'Hide Itinerary Options' : 'Edit Itinerary Options'}</button>
+          {trip.custom ? <Link className={secondary} to={'/build-your-trip?' + trip.query}>Edit Itinerary Options</Link> : <button className={secondary} type="button" aria-expanded={editing} aria-controls="itinerary-options" onClick={() => setEditing(current => !current)}><Icon name="sliders" />{editing ? 'Hide Itinerary Options' : 'Edit Itinerary Options'}</button>}
           <button className={secondary} type="button" onClick={share}><Icon name="users" />Share Itinerary</button>
           <button className={secondary} type="button" onClick={() => window.print()}><Icon name="bookmark" />Print / Save PDF</button>
         </div>
@@ -222,7 +225,7 @@ function ItineraryContent({ trip, packages, params, setParams }) {
       {shareResult?.url && <label className="mb-4 block text-xs font-semibold text-primary-800 print:hidden">Copy this itinerary link<input value={shareResult.url} readOnly onFocus={event => event.currentTarget.select()} className={bookingField} /></label>}
       <div className="journey-columns print:block">
         <div className="grid min-w-0 gap-5">
-          <section hidden={!editing} id="itinerary-options" className={`space-y-4 print:hidden ${card}`}>
+          {!trip.custom && <section hidden={!editing} id="itinerary-options" className={`space-y-4 print:hidden ${card}`}>
             <h2 className="text-lg font-semibold">Itinerary Options</h2>
             <label className="block text-sm font-medium">Travel package
               <select className={bookingField} value={trip.id} onChange={event => { setShareResult(null); setParams({ trip: event.target.value }, { replace: true }) }}>
@@ -230,9 +233,9 @@ function ItineraryContent({ trip, packages, params, setParams }) {
               </select>
             </label>
             <PackageBookingOptions trip={trip} selection={selection} price={price} onChange={next => { setShareResult(null); next.set('trip', trip.id); setParams(next, { replace: true }) }} />
-          </section>
+          </section>}
           <ItineraryHero trip={trip} selection={selection} />
-          <Timeline itinerary={trip.itinerary} departure={selection.departure} />
+          <Timeline itinerary={trip.itinerary} departure={selection.departure?.startDate ? selection.departure : null} />
           <Accommodations trip={trip} />
           <Inclusions items={trip.inclusions} />
         </div>
@@ -243,11 +246,15 @@ function ItineraryContent({ trip, packages, params, setParams }) {
 }
 
 export default function CustomItinerary() {
-  const catalog = usePackages()
   const [params, setParams] = useSearchParams()
+  const destinationId = params.get('destination')
+  const destinations = useDestinations(Boolean(destinationId))
+  const packageData = usePackages(destinationId ? null : undefined)
+  const catalog = destinationId ? destinations : packageData
   const packages = catalog?.data ?? []
   const requested = params.get('trip')
-  const trip = requested ? packages.find(item => item.id === requested) : packages[0]
+  const destination = destinations?.data?.find(item => item.id === destinationId)
+  const trip = destinationId ? (destination && planTrip(destination, params)) : requested ? packages.find(item => item.id === requested) : packages[0]
 
   return (
     <>
@@ -256,11 +263,11 @@ export default function CustomItinerary() {
         <div className="journey-container">
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs print:hidden">
             <Link to="/" className="hover:underline">Home</Link><span aria-hidden="true">›</span>
-            <Link to="/build-your-trip" className="hover:underline">Build Your Trip</Link><span aria-hidden="true">›</span>
+            <Link to={trip?.query ? '/build-your-trip?' + trip.query : '/build-your-trip'} className="hover:underline">Build Your Trip</Link><span aria-hidden="true">›</span>
             <span aria-current="page" className="text-primary-800">Custom Itinerary Summary</span>
           </nav>
           {!catalog && <p role="status">Loading itinerary…</p>}
-          {catalog && !trip && <section className={card}><h1 className="text-xl font-semibold">Itinerary unavailable</h1><p className="mt-2" role="alert">{catalog.error ?? 'This package could not be found.'}</p><Link className={`mt-4 ${secondary}`} to="/packages">Browse Travel Packages</Link></section>}
+          {catalog && !trip && <section className={card}><h1 className="text-xl font-semibold">Itinerary unavailable</h1><p className="mt-2" role="alert">{catalog.error ?? 'This trip could not be found.'}</p><Link className={`mt-4 ${secondary}`} to="/packages">Browse Travel Packages</Link></section>}
           {trip && <ItineraryContent trip={trip} packages={packages} params={params} setParams={setParams} />}
         </div>
       </main>

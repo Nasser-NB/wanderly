@@ -39,6 +39,7 @@ export default function PackageReservation({ trip, isSaved, onSave }) {
           <Link className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#00627a] px-4 py-2 text-center font-semibold text-white hover:bg-primary-800" to={`/checkout/${trip.id}?${bookingSearch(selection)}`}>Proceed to booking <ReservationIcon name="arrow" /></Link>
         </>}
         <div className="mt-2 grid gap-2">
+          <Link className={utility} to={'/build-your-trip?' + new URLSearchParams({ destination: trip.destinationIds[0], travelers: selection.travelers, date: selection.departure?.startDate ?? '', days: trip.days })}>Customize trip</Link>
           <button type="button" className={utility} onClick={onSave} aria-pressed={isSaved}><ReservationIcon name={isSaved ? 'check' : 'bookmark'} />{isSaved ? 'Itinerary saved' : 'Save itinerary'}</button>
         </div>
         <ul className="mt-3 grid gap-1.5 border-t border-[#e5edf8] pt-3 text-[.7rem] leading-relaxed text-secondary-700">

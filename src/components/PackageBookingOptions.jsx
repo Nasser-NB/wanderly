@@ -1,6 +1,6 @@
 import { bookingDate, bookingField, bookingSearch } from '../packageBooking'
 
-export default function PackageBookingOptions({ trip, selection, onChange, price, compact = false }) {
+export default function PackageBookingOptions({ trip, selection, onChange, price, compact = false, checkout = false }) {
   const { departure, travelers, available, room } = selection
   function change(key, value) {
     const next = bookingSearch(selection)
@@ -17,7 +17,7 @@ export default function PackageBookingOptions({ trip, selection, onChange, price
           Departure
           <select value={departure?.id ?? ''} onChange={event => change('departure', event.target.value)} className={`${bookingField} normal-case`} disabled={!trip.departures.length}>
             {!trip.departures.length && <option value="">No departures listed</option>}
-            {trip.departures.map(item => <option key={item.id} value={item.id}>{bookingDate(item.startDate)}{!compact && ' ' + String.fromCharCode(8211) + ' ' + bookingDate(item.endDate)}{item.availableSpots === 0 && ' · Sold out'}</option>)}
+            {trip.departures.map(item => <option key={item.id} disabled={!item.availableSpots || (checkout && item.availableSpots < travelers)} value={item.id}>{bookingDate(item.startDate)}{!compact && ' ' + String.fromCharCode(8211) + ' ' + bookingDate(item.endDate)}{item.availableSpots === 0 ? ' · Sold out' : ' · ' + item.availableSpots + ' spots'}</option>)}
           </select>
         </label>
         <label className={label}>

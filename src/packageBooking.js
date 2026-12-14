@@ -20,9 +20,9 @@ export function bookingSearch({ departure, travelers, room }, extra = {}) {
 export function bookingQuote(trip, selection, selectedExtras = []) {
   const { travelers, room } = selection
   const base = trip.price * travelers
-  const roomTotal = (room?.priceAdjustment ?? 0) * travelers
+  const roomTotal = trip.lodging ?? (room?.priceAdjustment ?? 0) * travelers
   const upgrades = availableUpgrades(trip, travelers).filter(extra => selectedExtras.includes(extra.id))
-  const total = base + roomTotal + upgrades.reduce((sum, extra) => sum + extra.amount, 0)
+  const total = base + roomTotal + (trip.activities ?? 0) + upgrades.reduce((sum, extra) => sum + extra.amount, 0)
   const deposit = Math.round(total * trip.bookingPolicy.depositPercent) / 100
   return { base, roomTotal, upgrades, total, deposit }
 }
